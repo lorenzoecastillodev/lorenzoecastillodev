@@ -1,0 +1,88 @@
+{
+  "username": "lorenzoecastillodev",
+  "name": "LORENZO",
+  "tagline": "Estudiante de desarrollo de aplicaciones · C#, Python y web",
+  "location": "Santo Domingo, República Dominicana",
+  "about": [
+    {
+      "msg": "GEODEX ganó \"Mejor Conexión Global\" en NASA Space Apps 2026",
+      "when": "nov 2026",
+      "head": true
+    },
+    {
+      "msg": "publiqué tupapeleria.pages.dev para un negocio real",
+      "when": "nov 2026"
+    },
+    {
+      "msg": "aprendiendo Back-End y APIs en freeCodeCamp",
+      "when": "2026"
+    },
+    {
+      "msg": "certificados: analista de datos, C#, Python, inglés C2",
+      "when": "2026"
+    },
+    {
+      "msg": "init: estudiante técnico en desarrollo de aplicaciones",
+      "when": "inicio"
+    }
+  ],
+  "stack": [
+    "C#",
+    "Python",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "SQL Server",
+    "Flask",
+    "Supabase",
+    "Git",
+    ".NET"
+  ],
+  "projects": [
+    {
+      "name": "GEODEX",
+      "desc": "Mapa del Caribe para detectar tendencias climáticas (temperatura, lluvia, vegetación) con datos de NASA. Premio Mejor Conexión Global.",
+      "tags": [
+        "Python",
+        "Flask",
+        "Leaflet"
+      ],
+      "url": "https://lunyde.onrender.com/web/"
+    },
+    {
+      "name": "tu-papeleria",
+      "desc": "Catálogo para una papelería real: carrito de consulta por WhatsApp y panel de administración. Código privado, sitio en vivo.",
+      "tags": [
+        "JavaScript",
+        "Supabase",
+        "Cloudflare"
+      ],
+      "url": "https://tupapeleria.pages.dev"
+    },
+    {
+      "name": "HandFilterApp",
+      "desc": "App de escritorio que sigue tus manos con la webcam y cambia entre 7 filtros visuales con gestos, en tiempo real.",
+      "tags": [
+        "C#",
+        "WPF",
+        "OpenCV",
+        "ONNX"
+      ],
+      "url": "https://github.com/lorenzoecastillodev/HandFilterApp"
+    }
+  ],
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/lorenzo-castillo-411793427"
+    },
+    {
+      "label": "Portafolio",
+      "url": ""
+    },
+    {
+      "label": "Email",
+      "url": "mailto:lorenzo.ecastillo.dev@gmail.com"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+name: Actualizar perfil
+
+# Cada vez que cambies config.json (o subas avatar.png), se vuelven a dibujar las imágenes.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [config.json, generate.py, avatar.png]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python generate.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets README.md
+          git diff --cached --quiet || (git commit -m "chore: actualizar perfil" && git push)
