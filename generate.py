@@ -18,14 +18,20 @@ ROOT = Path(__file__).parent
 ASSETS = ROOT / "assets"
 CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 
-# ---------- paleta azul ----------
-BG = "#0d1117"
-BORDER = "#21262d"
-TEXT = "#e6edf3"
-MUTED = "#7d8590"
-LV = ["#161b22", "#0c2d6b", "#1158c7", "#2f81f7", "#79c0ff"]  # nivel 0..4
-ACCENT = "#2f81f7"
-BRIGHT = "#a5d6ff"
+# ---------- paletas azules (oscuro y claro) ----------
+THEMES = {
+    "dark": dict(BG="#0d1117", BORDER="#21262d", TEXT="#e6edf3", MUTED="#7d8590", CHIP="#0f1620",
+                 LV=["#161b22", "#0c2d6b", "#1158c7", "#2f81f7", "#79c0ff"], ACCENT="#2f81f7", BRIGHT="#a5d6ff"),
+    "light": dict(BG="#ffffff", BORDER="#d0d7de", TEXT="#1f2328", MUTED="#59636e", CHIP="#f6f8fa",
+                  LV=["#eff2f5", "#b6d7ff", "#54aeff", "#0969da", "#0550ae"], ACCENT="#0969da", BRIGHT="#0550ae"),
+}
+
+
+def set_theme(name):
+    globals().update(THEMES[name])
+
+
+set_theme("dark")
 MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
 W = 840
 
@@ -265,7 +271,7 @@ def stack():
             mini.append(f'<rect x="{x+12+(q%3)*8}" y="{y+10+(q//3)*8}" width="7" height="7" rx="1.5" fill="{LV[lv]}"/>')
         body.append(
             f'<g class="s p" style="animation-delay:{k*0.06:.2f}s">'
-            f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="8" fill="#0f1620" stroke="{BORDER}"/>'
+            f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="8" fill="{CHIP}" stroke="{BORDER}"/>'
             + "".join(mini)
             + f'<text x="{x+46}" y="{y+27}" fill="{TEXT}" font-size="13">{esc(name)}</text></g>'
         )
@@ -329,14 +335,19 @@ def footer():
 def readme():
     u = CFG["username"]
     v = dt.date.today().isoformat()
-    img = lambda f, alt: f'<img src="./assets/{f}?v={v}" alt="{esc(alt)}" width="100%"/>'
+
+    def img(f, alt, width="100%"):
+        light = f.replace(".svg", "-light.svg")
+        return (f'<picture><source media="(prefers-color-scheme: light)" srcset="./assets/{light}?v={v}">'
+                f'<img src="./assets/{f}?v={v}" alt="{esc(alt)}" width="{width}"/></picture>')
+
     rows = []
     ps = CFG["projects"]
     for i in range(0, len(ps), 2):
         cells = []
         for j, p in enumerate(ps[i:i + 2]):
             url = p.get("url") or f"https://github.com/{u}/{p['name']}"
-            cells.append(f'<td width="50%"><a href="{esc(url)}"><img src="./assets/project-{i+j}.svg?v={v}" alt="{esc(p["name"])}" width="100%"/></a></td>')
+            cells.append(f'<td width="50%"><a href="{esc(url)}">{img(f"project-{i+j}.svg", p["name"])}</a></td>')
         rows.append("<tr>" + "".join(cells) + "</tr>")
     links = " · ".join(f'<a href="{esc(l["url"])}"><b>{esc(l["label"])}</b></a>' for l in CFG["links"] if l.get("url"))
     return f"""<div align="center">
@@ -361,14 +372,19 @@ def readme():
 
 def main():
     ASSETS.mkdir(exist_ok=True)
-    files = {"header.svg": header(), "about.svg": about(), "stack.svg": stack(),
-             "footer.svg": footer()}
-    for i, p in enumerate(CFG["projects"]):
-        files[f"project-{i}.svg"] = project(p, i)
-    for name, content in files.items():
-        (ASSETS / name).write_text(content, encoding="utf-8")
+    names = []
+    for theme, suffix in (("dark", ""), ("light", "-light")):
+        set_theme(theme)
+        global rnd
+        rnd = random.Random(7)  # mismo patrón de cuadritos en los dos modos
+        files = {"header": header(), "about": about(), "stack": stack(), "footer": footer()}
+        for i, p in enumerate(CFG["projects"]):
+            files[f"project-{i}"] = project(p, i)
+        for name, content in files.items():
+            (ASSETS / f"{name}{suffix}.svg").write_text(content, encoding="utf-8")
+            names.append(f"{name}{suffix}.svg")
     (ROOT / "README.md").write_text(readme(), encoding="utf-8")
-    print("listo:", ", ".join(files))
+    print("listo:", ", ".join(names))
 
 
 if __name__ == "__main__":
